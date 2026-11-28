@@ -1,0 +1,15 @@
+project_id = "barber-flow"
+
+[api]
+enabled = true
+
+[db]
+port = 54322
+major_version = 17
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = false
