@@ -13,7 +13,7 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   name: "BarberFlow",
   slogan: "Studio & Grooming",
   logoUrl: "",
-  phone: "5511999998888",
+  phone: "",
   address: "Rua Oscar Freire, 1000 - Jardins, SP",
   openHours: "09h às 20h",
 };

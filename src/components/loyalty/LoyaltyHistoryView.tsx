@@ -41,6 +41,7 @@ export const LoyaltyHistoryView: React.FC<LoyaltyHistoryViewProps> = ({
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loyalty, setLoyalty] = useState<CustomerLoyalty | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const companyWhatsAppPhone = normalizeWhatsAppPhone(companyPhone);
 
   const fetchHistory = async (phone: string, code: string) => {
     const clean = phone.replace(/\D/g, "");
@@ -347,17 +348,19 @@ export const LoyaltyHistoryView: React.FC<LoyaltyHistoryViewProps> = ({
                     </div>
 
                     <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
-                      <a
-                        href={`https://wa.me/${normalizeWhatsAppPhone(companyPhone)}?text=${encodeURIComponent(
-                          `Olá! Gostaria de falar sobre meu agendamento ${apt.code} do dia ${apt.date.split("-").reverse().join("/")} às ${apt.time}h.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-medium text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
-                      >
-                        <ExternalLink className="w-3 h-3" />
-                        WhatsApp Barbearia
-                      </a>
+                      {companyWhatsAppPhone && (
+                        <a
+                          href={`https://wa.me/${companyWhatsAppPhone}?text=${encodeURIComponent(
+                            `Olá! Gostaria de falar sobre meu agendamento ${apt.code} do dia ${apt.date.split("-").reverse().join("/")} às ${apt.time}h.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          WhatsApp Barbearia
+                        </a>
+                      )}
 
                       <button
                         type="button"

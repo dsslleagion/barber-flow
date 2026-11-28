@@ -64,7 +64,7 @@ O acesso de admin é autenticado pelo Supabase Auth. Para criar a conta pela pla
 4. Confirme o endereço pelo e-mail recebido e entre no painel.
 5. Depois do cadastro, desative o cadastro público de usuários nas configurações de autenticação.
 
-O convite é de uso único. Após a confirmação, o banco associa o usuário à tabela `admin_users`. A senha é gerenciada pelo Supabase Auth, não por uma tabela do app. O cliente pode agendar sem criar uma conta.
+O convite é de uso único. Após a confirmação, o banco associa o usuário à tabela `admin_users`. A senha é gerenciada pelo Supabase Auth, não por uma tabela do app. O cliente pode agendar sem criar uma conta. Configure o telefone comercial em **Painel do Barbeiro → Configurações → Telefone WhatsApp**; a navbar lê esse valor da tabela `company_settings` no Supabase. A migration mais recente remove o telefone fictício inicial sem alterar um telefone que já tenha sido configurado.
 
 ## Executar em desenvolvimento
 

@@ -88,6 +88,8 @@ const Index = () => {
       .catch((error: unknown) => toast.error(BarbershopStorage.getErrorMessage(error)));
   };
 
+  const companyWhatsAppPhone = normalizeWhatsAppPhone(companySettings.phone);
+
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col font-sans selection:bg-zinc-900 selection:text-white">
       {/* Top Banner Bar */}
@@ -105,16 +107,20 @@ const Index = () => {
                             </div>
             
                             <div className="flex items-center gap-4 text-[11px]">
-                              <a
-                                href={`https://wa.me/${normalizeWhatsAppPhone(companySettings.phone)}?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida.`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white flex items-center gap-1 transition-colors"
-                              >
-                                <Phone className="w-3 h-3 text-emerald-400" />
-                                WhatsApp: {companySettings.phone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')}
-                              </a>
-                              <span className="text-zinc-600 hidden sm:inline">•</span>
+                              {companyWhatsAppPhone && (
+                                <>
+                                  <a
+                                    href={`https://wa.me/${companyWhatsAppPhone}?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida.`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-white flex items-center gap-1 transition-colors"
+                                  >
+                                    <Phone className="w-3 h-3 text-emerald-400" />
+                                    WhatsApp: {companySettings.phone.trim()}
+                                  </a>
+                                  <span className="text-zinc-600 hidden sm:inline">•</span>
+                                </>
+                              )}
                               <span className="text-zinc-400 hidden sm:inline">Wi-Fi & Café Gourmet Cortesia</span>
                             </div>
                           </div>

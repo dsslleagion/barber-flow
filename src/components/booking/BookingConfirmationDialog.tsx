@@ -133,15 +133,17 @@ Valor: R$ ${appointment.servicePrice.toFixed(2)}`;
 
         {/* Action Buttons */}
         <div className="space-y-2 pt-2">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-colors shadow-sm"
-          >
-            <PhoneCall className="w-4 h-4" />
-            <span>Confirmar / Enviar no WhatsApp</span>
-          </a>
+          {cleanPhone && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-colors shadow-sm"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Confirmar / Enviar no WhatsApp</span>
+            </a>
+          )}
 
           <a
             href={createGoogleCalendarUrl()}
