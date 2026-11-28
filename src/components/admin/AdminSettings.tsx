@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { BarbershopStorage, DEFAULT_COMPANY_SETTINGS } from "@/services/barbershopStorage";
+import { AdminAccessManager } from "@/components/admin/AdminAccessManager";
 import { getSupabaseClient } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -293,6 +294,8 @@ export const AdminSettings: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      <AdminAccessManager />
 
       <Card className="border-zinc-200/90 dark:border-zinc-800">
         <CardHeader>

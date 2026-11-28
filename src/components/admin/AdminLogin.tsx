@@ -29,10 +29,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLogin }) => {
       const normalizedEmail = email.trim().toLowerCase();
 
       if (isRegistering) {
-        if (normalizedEmail !== "dionisiosamuel61@gmail.com") {
-          toast.error("O cadastro está reservado ao e-mail autorizado.");
-          return;
-        }
         if (password.length < 12) {
           toast.error("Use uma senha exclusiva com pelo menos 12 caracteres.");
           return;

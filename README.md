@@ -54,17 +54,21 @@ npm run db:setup
 
 As migrations criam as tabelas, políticas de acesso e funções usadas pelo sistema. Execute `npm run db:setup` novamente quando uma nova migration for adicionada.
 
-### 3. Criar a conta de administrador
+### 3. Criar e gerenciar contas de administrador
 
-O acesso de admin é autenticado pelo Supabase Auth. Para criar a conta pela plataforma:
+O acesso de admin é autenticado pelo Supabase Auth. A primeira conta usa o convite inicial já cadastrado no banco. Depois que houver um administrador, os e-mails podem ser autorizados ou removidos diretamente em **Painel do Barbeiro → Configurações → Administradores autorizados**, sem criar uma migration por pessoa.
 
-1. No Supabase, abra **Authentication → Settings** e habilite temporariamente o cadastro de usuários e a confirmação de e-mail.
-2. Inicie o BarberFlow e clique em **Painel do Barbeiro → Criar conta admin**.
-3. Use o e-mail convidado `dionisiosamuel61@gmail.com` e defina uma senha exclusiva com pelo menos 12 caracteres.
-4. Confirme o endereço pelo e-mail recebido e entre no painel.
-5. Depois do cadastro, desative o cadastro público de usuários nas configurações de autenticação.
+Para adicionar outro administrador:
 
-O convite é de uso único. Após a confirmação, o banco associa o usuário à tabela `admin_users`. A senha é gerenciada pelo Supabase Auth, não por uma tabela do app. O cliente pode agendar sem criar uma conta. Configure o telefone comercial em **Painel do Barbeiro → Configurações → Telefone WhatsApp**; a navbar lê esse valor da tabela `company_settings` no Supabase. A migration mais recente remove o telefone fictício inicial sem alterar um telefone que já tenha sido configurado.
+1. No painel, abra **Configurações → Administradores autorizados** e adicione o e-mail. Ele aparecerá como convite pendente.
+2. No Supabase, abra **Authentication → Settings** e habilite temporariamente o cadastro de usuários e a confirmação de e-mail, se estiverem desativados.
+3. A pessoa convidada abre **Painel do Barbeiro → Criar conta admin**, usa o e-mail autorizado e define uma senha exclusiva com pelo menos 12 caracteres.
+4. Após confirmar o endereço pelo e-mail recebido, o banco concede acesso ao painel.
+5. Desative novamente o cadastro público de usuários no Supabase.
+
+Uma conta Supabase já existente e confirmada recebe acesso assim que seu e-mail é autorizado. A senha é gerenciada pelo Supabase Auth. O cliente pode agendar sem criar uma conta.
+
+Configure o telefone comercial em **Painel do Barbeiro → Configurações → Telefone WhatsApp**; a navbar lê esse valor da tabela `company_settings` no Supabase. A migration `20261128170000_clear_placeholder_company_phone.sql` remove o telefone fictício inicial sem alterar um número já configurado.
 
 ## Executar em desenvolvimento
 
