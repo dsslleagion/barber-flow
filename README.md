@@ -94,6 +94,18 @@ Para testar localmente o build de produção:
 npm run preview
 ```
 
+## Publicar no Render
+
+O arquivo `render.yaml` configura o projeto como um **Static Site**. No Render:
+
+1. Selecione **New → Blueprint** e conecte este repositório.
+2. Informe `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` quando solicitado. Use a URL do projeto e a chave pública (publishable ou anon) do Supabase; nunca use a chave `service_role`.
+3. Crie o serviço e aguarde o build e o deploy.
+
+O Blueprint instala dependências com `npm ci`, executa `npm run build`, publica `dist/` e redireciona rotas da aplicação para `index.html`. A versão do Node usada pelo Render é definida em `.node-version`.
+
+Depois do primeiro deploy, adicione a URL pública do Render às URLs permitidas em **Supabase → Authentication → URL Configuration** para que os links de autenticação retornem ao site. As migrations do banco continuam sendo aplicadas separadamente com `npm run db:setup`; o deploy não as executa.
+
 ## Comandos disponíveis
 
 | Comando | Descrição |
